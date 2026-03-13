@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Space — HCT Furniture Proposal 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #8B6914;
+    --navy: #0A0E1A;
+    --navy-mid: #111827;
+    --navy-light: #1C2437;
+    --navy-card: #161D2E;
+    --white: #F5F0E8;
+    --white-dim: #B8B0A0;
+    --accent: #C9A84C;
+    --red-alert: #E05252;
+    --green-ok: #52C07A;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:999;
+    padding: 18px 48px;
+    display: flex; align-items:center; justify-content:space-between;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+  nav .nav-links { display:flex; gap:32px; }
+  nav .nav-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform:uppercase;
+    color: var(--white-dim); text-decoration:none;
+    transition: color .3s;
+  }
+  nav .nav-links a:hover { color: var(--gold); }
+  nav .badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px; font-weight:600; letter-spacing:1.5px;
+    padding: 5px 14px; border-radius:2px; text-transform:uppercase;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    display: flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding: 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(160deg, #0A0E1A 0%, #111827 60%, #0D1422 100%);
+  }
+  .hero-grid {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 4px; text-transform:uppercase;
+    color: var(--gold); margin-bottom:24px;
+    opacity:0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    margin-bottom:8px;
+    opacity:0; animation: fadeUp .9s .5s forwards;
+  }
+  .hero-title em { font-style:italic; color: var(--gold); }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    letter-spacing: 6px;
+    color: var(--white-dim);
+    margin-bottom: 48px;
+    opacity:0; animation: fadeUp .9s .7s forwards;
+  }
+  .hero-stats {
+    display:flex; gap:60px;
+    opacity:0; animation: fadeUp .9s .9s forwards;
+  }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--gold); line-height:1;
+  }
+  .hero-stat .lbl {
+    font-size: 10px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--white-dim); margin-top:4px;
+  }
+  .hero-divider {
+    width:1px; background: rgba(201,168,76,0.3); align-self:stretch;
+  }
+  .scroll-hint {
+    position:absolute; bottom:36px; left:80px;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color: var(--white-dim);
+    display:flex; align-items:center; gap:12px;
+    opacity:0; animation: fadeUp .8s 1.3s forwards;
+  }
+  .scroll-hint::after {
+    content:'';
+    display:block; width:40px; height:1px;
+    background: var(--gold);
+    animation: expand 2s 1.5s infinite;
+  }
+  .ref-box {
+    position:absolute; right:80px; bottom:80px;
+    border: 1px solid rgba(201,168,76,0.25);
+    padding:20px 28px;
+    opacity:0; animation: fadeIn 1s 1s forwards;
+  }
+  .ref-box .rl { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-dim); }
+  .ref-box .rv { font-size:13px; color:var(--white); margin-top:3px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 80px; position:relative; }
+  section + section { border-top: 1px solid rgba(201,168,76,0.08); }
+
+  .section-label {
+    font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    color: var(--gold); margin-bottom:16px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .section-label::before {
+    content:''; display:block; width:32px; height:1px; background:var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style:italic; color: var(--gold); }
+  .section-body {
+    font-size:15px; line-height:1.8;
+    color: var(--white-dim); max-width:700px;
+    margin-bottom:60px;
+  }
+
+  /* ── EXECUTIVE SUMMARY ── */
+  .exec-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-bottom: 60px;
+  }
+  .exec-card {
+    background: var(--navy-card);
+    padding: 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+    position:relative; overflow:hidden;
+    transition: border-color .3s;
+  }
+  .exec-card:hover { border-color: rgba(201,168,76,0.35); }
+  .exec-card::before {
+    content:''; position:absolute;
+    top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+  }
+  .exec-card h3 {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:16px;
+  }
+  .exec-card p { font-size:14px; line-height:1.8; color:var(--white-dim); }
+  .exec-card .big-num {
+    font-family:'Bebas Neue'; font-size:64px; color:var(--gold); line-height:1;
+    margin-bottom:8px;
+  }
+  .exec-card .big-sub { font-size:12px; color:var(--white-dim); letter-spacing:1px; }
+
+  /* ── ALERT BANNER ── */
+  .alert-banner {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-left: 3px solid var(--gold);
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    display:flex; align-items:flex-start; gap:16px;
+  }
+  .alert-icon { font-size:20px; flex-shrink:0; margin-top:2px; }
+  .alert-text .alert-title {
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--gold); margin-bottom:6px;
+  }
+  .alert-text p { font-size:13px; color:var(--white-dim); line-height:1.7; }
+
+  /* ── CATEGORIES GRID ── */
+  .cat-grid {
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .cat-card {
+    background: var(--navy-card);
+    padding: 28px;
+    border: 1px solid rgba(201,168,76,0.08);
+    cursor: default;
+    transition: all .3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .cat-card:hover {
+    background: var(--navy-light);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-2px);
+  }
+  .cat-card .icon { font-size:28px; margin-bottom:14px; }
+  .cat-card .cat-name {
+    font-family:'Cormorant Garamond'; font-size:18px; font-weight:600;
+    margin-bottom:6px; color:var(--white);
+  }
+  .cat-card .cat-desc {
+    font-size:11px; color:var(--white-dim); line-height:1.6; margin-bottom:16px;
+  }
+  .cat-card .cat-items {
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold-dim);
+  }
+  .cat-card .cat-amount {
+    position:absolute; bottom:20px; right:20px;
+    font-family:'Bebas Neue'; font-size:18px; color:var(--gold);
+    letter-spacing:1px;
+  }
+  .cat-card .bar {
+    position:absolute; bottom:0; left:0;
+    height:2px; background: var(--gold); opacity:0.3;
+    transition: width .5s;
+  }
+
+  /* ── CHARTS ── */
+  .charts-grid {
+    display:grid; grid-template-columns: 1fr 1.5fr;
+    gap: 40px; align-items:center;
+    margin-bottom:60px;
+  }
+  .chart-box {
+    background: var(--navy-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 40px;
+    position:relative;
+  }
+  .chart-box h4 {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:24px;
+  }
+  .chart-container-donut { position:relative; height:300px; }
+  .chart-container-bar { position:relative; height:420px; }
+  .donut-center {
+    position:absolute; top:50%; left:50%;
+    transform: translate(-50%, -50%);
+    text-align:center; pointer-events:none;
+  }
+  .donut-center .dc-num {
+    font-family:'Bebas Neue'; font-size:32px; color:var(--gold);
+  }
+  .donut-center .dc-lbl {
+    font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--white-dim);
+  }
+
+  /* ── FINANCIAL TABLE ── */
+  .fin-table {
+    width:100%; border-collapse:collapse;
+    margin-bottom:40px;
+  }
+  .fin-table thead tr {
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .fin-table thead th {
+    font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+    color: var(--gold); padding: 12px 16px; text-align:left;
+    font-weight:500;
+  }
+  .fin-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background .2s;
+  }
+  .fin-table tbody tr:hover { background: rgba(201,168,76,0.05); }
+  .fin-table tbody td {
+    padding: 14px 16px; font-size:13px; color:var(--white-dim);
+  }
+  .fin-table tbody td:first-child { color:var(--white); }
+  .fin-table tbody td.amount {
+    font-family:'Bebas Neue'; font-size:16px;
+    color:var(--gold); letter-spacing:1px;
+  }
+  .fin-table .pct-bar {
+    height:3px; background:rgba(201,168,76,0.2); border-radius:2px;
+    margin-top:4px; overflow:hidden;
+  }
+  .fin-table .pct-fill {
+    height:100%; background:var(--gold); border-radius:2px;
+  }
+  .fin-total {
+    border-top: 1px solid var(--gold) !important;
+    border-bottom: none !important;
+  }
+  .fin-total td { color:var(--white) !important; font-weight:500; }
+  .fin-total td.amount { font-size:22px !important; color:var(--gold) !important; }
+
+  /* ── COMMERCIAL TERMS ── */
+  .terms-grid {
+    display:grid; grid-template-columns: 1fr 1fr 1fr;
+    gap:2px; margin-bottom:60px;
+  }
+  .term-card {
+    background: var(--navy-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 36px;
+    position:relative;
+  }
+  .term-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  }
+  .term-card.warn::before { background: #E0A052; }
+  .term-card.info::before { background: var(--gold); }
+  .term-card.alert::before { background: var(--red-alert); }
+  .term-card .t-icon { font-size:32px; margin-bottom:16px; }
+  .term-card h3 {
+    font-family:'Cormorant Garamond'; font-size:20px; font-weight:600;
+    margin-bottom:12px;
+  }
+  .term-card p { font-size:13px; color:var(--white-dim); line-height:1.8; }
+  .term-card .highlight {
+    display:inline-block; background:rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color:var(--gold); font-size:11px; letter-spacing:1px;
+    padding:4px 10px; margin-top:12px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position:relative; padding-left:0;
+    margin-bottom:60px;
+  }
+  .timeline-track {
+    position:relative;
+    display:grid; grid-template-columns: repeat(6, 1fr);
+    gap:0;
+  }
+  .timeline-track::before {
+    content:'';
+    position:absolute; top:28px; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.2) 100%);
+  }
+  .tl-step { text-align:center; position:relative; padding: 0 10px; }
+  .tl-dot {
+    width:16px; height:16px; border-radius:50%;
+    background: var(--navy); border: 2px solid var(--gold);
+    margin: 20px auto 16px;
+    position:relative; z-index:1;
+    transition: all .3s;
+  }
+  .tl-step.active .tl-dot {
+    background: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.6);
+  }
+  .tl-step .tl-phase {
+    font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:6px;
+  }
+  .tl-step .tl-title {
+    font-size:12px; color:var(--white); margin-bottom:4px; font-weight:500;
+  }
+  .tl-step .tl-time {
+    font-size:10px; color:var(--white-dim);
+  }
+
+  /* ── GANTT ── */
+  .gantt { margin-bottom:40px; }
+  .gantt-row {
+    display:grid; grid-template-columns: 200px 1fr;
+    gap:16px; align-items:center; margin-bottom:12px;
+  }
+  .gantt-label { font-size:11px; color:var(--white-dim); text-align:right; }
+  .gantt-track {
+    height:24px; background:rgba(255,255,255,0.04);
+    border-radius:2px; overflow:hidden; position:relative;
+  }
+  .gantt-bar {
+    height:100%; border-radius:2px;
+    display:flex; align-items:center; padding:0 10px;
+    font-size:10px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--navy); font-weight:600;
+    white-space:nowrap;
+  }
+
+  /* ── SOURCING ── */
+  .source-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:2px; margin-bottom:60px;
+  }
+  .source-card {
+    background:var(--navy-card);
+    border:1px solid rgba(201,168,76,0.1);
+    padding:40px;
+  }
+  .source-card .src-flag {
+    font-size:40px; margin-bottom:16px;
+  }
+  .source-card h3 {
+    font-family:'Cormorant Garamond'; font-size:26px;
+    font-weight:600; margin-bottom:8px;
+  }
+  .source-card .src-tag {
+    display:inline-block; font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; padding:4px 10px;
+    border:1px solid; margin-bottom:20px;
+  }
+  .source-card.eu .src-tag { color:#52C07A; border-color:#52C07A; }
+  .source-card.fe .src-tag { color:#52A8C0; border-color:#52A8C0; }
+  .source-card p { font-size:13px; color:var(--white-dim); line-height:1.8; }
+  .source-card ul { list-style:none; margin-top:16px; }
+  .source-card ul li {
+    font-size:12px; color:var(--white-dim); line-height:1.7;
+    padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .source-card ul li::before { content:'→  '; color:var(--gold); }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr);
+    gap:2px;
+  }
+  .why-card {
+    background:var(--navy-card);
+    border:1px solid rgba(201,168,76,0.1);
+    padding:36px;
+    transition:all .3s;
+  }
+  .why-card:hover {
+    border-color:rgba(201,168,76,0.35);
+    background:var(--navy-light);
+  }
+  .why-card .w-num {
+    font-family:'Bebas Neue'; font-size:48px; color:rgba(201,168,76,0.2);
+    line-height:1; margin-bottom:16px;
+  }
+  .why-card h3 {
+    font-family:'Cormorant Garamond'; font-size:20px; font-weight:600;
+    margin-bottom:10px;
+  }
+  .why-card p { font-size:13px; color:var(--white-dim); line-height:1.7; }
+
+  /* ── SHIPPING NOTICE ── */
+  .shipping-box {
+    background: rgba(224,82,82,0.06);
+    border:1px solid rgba(224,82,82,0.25);
+    border-left:3px solid var(--red-alert);
+    padding:32px 36px; margin-bottom:32px;
+  }
+  .shipping-box .sh-title {
+    font-family:'Bebas Neue'; font-size:20px; color:var(--red-alert);
+    letter-spacing:2px; margin-bottom:12px;
+  }
+  .shipping-box p { font-size:13px; color:var(--white-dim); line-height:1.8; }
+  .shipping-box .sh-amount {
+    font-family:'Bebas Neue'; font-size:42px; color:var(--red-alert);
+    margin:12px 0 4px;
+  }
+  .shipping-box .sh-sub { font-size:11px; color:rgba(224,82,82,0.7); letter-spacing:1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-card);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 60px 80px;
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    gap:40px;
+  }
+  footer h4 {
+    font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:16px;
+  }
+  footer p, footer a {
+    font-size:12px; color:var(--white-dim); line-height:1.8;
+    text-decoration:none;
+  }
+  footer a:hover { color:var(--gold); }
+  .footer-bottom {
+    background:rgba(0,0,0,0.3);
+    padding:20px 80px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid rgba(201,168,76,0.08);
+  }
+  .footer-bottom p { font-size:10px; color:rgba(184,176,160,0.4); letter-spacing:1px; }
+  .footer-logo { font-family:'Bebas Neue'; font-size:18px; color:rgba(201,168,76,0.4); letter-spacing:3px; }
+
+  /* ── WATERMARK ── */
+  .confidential {
+    position:fixed; bottom:24px; right:24px; z-index:998;
+    font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    color:rgba(201,168,76,0.3); pointer-events:none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+  @keyframes expand {
+    0%,100% { width:40px; }
+    50% { width:70px; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .gold-line {
+    width:80px; height:1px; background:var(--gold); margin:32px 0;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity:0; transform:translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── PRINT ── */
+  @media print {
+    nav, .confidential { display:none; }
+    section { page-break-inside:avoid; }
+    body { background:white; color:black; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:900px) {
+    nav { padding:16px 24px; }
+    nav .nav-links { display:none; }
+    section { padding:60px 24px; }
+    #hero { padding:0 24px; }
+    .exec-grid, .cat-grid, .charts-grid, .terms-grid,
+    .why-grid, .source-grid { grid-template-columns:1fr; }
+    .cat-grid { grid-template-columns:1fr 1fr; }
+    .timeline-track { grid-template-columns:1fr 1fr; }
+    footer { grid-template-columns:1fr; padding:40px 24px; }
+    .footer-bottom { padding:20px 24px; }
+    .hero-stats { flex-wrap:wrap; gap:32px; }
+    .ref-box { display:none; }
+    .scroll-hint { left:24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">BEYOND SPACE</div>
+  <div class="nav-links">
+    <a href="#executive">Overview</a>
+    <a href="#categories">Categories</a>
+    <a href="#financial">Financials</a>
+    <a href="#commercial">Terms</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="badge">Confidential</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding:0 80px;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-tag">Commercial Proposal · Ref: BS/RY/126/2026</p>
+  <h1 class="hero-title">Higher College<br>of <em>Technology</em></h1>
+  <p class="hero-sub">Furniture Supply & Installation</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">493</div>
+      <div class="lbl">Unique Item References</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">2</div>
+      <div class="lbl">Options per Item (Eu / FE)</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">17</div>
+      <div class="lbl">Furniture Categories</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">UAE</div>
+      <div class="lbl">System Wide Delivery</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+  <div class="ref-box">
+    <div class="rl">Prepared By</div>
+    <div class="rv">Beyond Space LLC</div>
+    <div style="margin-top:12px;"></div>
+    <div class="rl">Date Issued</div>
+    <div class="rv">March 2026</div>
+    <div style="margin-top:12px;"></div>
+    <div class="rl">Valid Until</div>
+    <div class="rv">Subject to Order Confirmation</div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="executive">
+  <p class="section-label reveal">Executive Summary</p>
+  <h2 class="section-title reveal">A landmark <em>transformation</em><br>for higher education in the UAE</h2>
+  <p class="section-body reveal">Beyond Space is proud to present this comprehensive commercial proposal for the supply and installation of furniture across all Higher Colleges of Technology (HCT) campuses system-wide. This program covers every functional zone — from academic classrooms to executive offices, F&B spaces, nurseries, and outdoor environments — with 493 unique items offered across 17 categories, each available in up to two origin options for maximum procurement flexibility.</p>
+
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <h3>Unique Item References</h3>
+      <div class="big-num">493</div>
+      <div class="big-sub">Distinct Product Items Across 17 Categories</div>
+    </div>
+    <div class="exec-card reveal">
+      <h3>Total Listed Entries</h3>
+      <div class="big-num">558</div>
+      <div class="big-sub">Including Both Option 1 (Europe) & Option 2 (Far East) per Item</div>
+    </div>
+    <div class="exec-card reveal">
+      <h3>Project Overview</h3>
+      <p>This proposal covers the complete furnishing of HCT's facilities across the UAE — from acoustic focus pods and ergonomic task chairs to outdoor landscaping, nursery furniture, and F&amp;B dining zones. Products are sourced from Europe (premium-grade) and Far East (value-engineered) origins to provide flexible, cost-optimised solutions without compromising quality.</p>
+    </div>
+    <div class="exec-card reveal">
+      <h3>Procurement Model</h3>
+      <p>Beyond Space provides two sourcing streams for selected categories: <strong style="color:var(--gold)">Option 1 — Europe Origin</strong> (premium quality, certified materials); and <strong style="color:#52A8C0">Option 2 — Far East Origin</strong> (value-engineered, cost-efficient). HCT selects <em>one option per item</em> at order confirmation stage. Only the selected option's unit price applies — not both.</p>
+    </div>
+  </div>
+
+  <!-- CRITICAL DUAL-OPTION NOTICE -->
+  <div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.4);border-left:4px solid var(--gold);padding:28px 32px;margin-bottom:24px;" class="reveal">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">⚠ Critical Evaluation Notice — Please Read Before Assessing Prices</div>
+    <p style="font-size:14px;line-height:1.85;color:var(--white);">
+      This proposal lists <strong style="color:var(--gold)">two pricing options for many items</strong> — <strong>Option 1 (Europe Origin)</strong> and <strong>Option 2 (Far East Origin)</strong> — both shown under the <strong>same item reference number</strong>. When evaluating or summing unit prices, <strong style="color:var(--gold)">please assess each item's unit price independently</strong> and select only one option per item. Do not add both options together for the same item, as this will result in double-counting. The final project value will be calculated based on actual quantities multiplied by the unit price of the selected option for each item.
+    </p>
+  </div>
+
+  <div class="alert-banner reveal">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text">
+      <div class="alert-title">Important Commercial Notice</div>
+      <p>All unit rates quoted in this proposal are indicative and subject to re-evaluation at the time of official order confirmation. Global shipping disruptions, port surcharges, and currency fluctuations may impact final pricing. Prices are valid only at time of order confirmation — not at time of tender submission.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <p class="section-label reveal">Scope of Supply</p>
+  <h2 class="section-title reveal">17 Furniture <em>Categories</em><br>Across Every Campus Zone</h2>
+  <p class="section-body reveal">From acoustic privacy pods to outdoor landscaping, every functional zone within HCT's campuses is addressed with purpose-designed, specification-grade furniture. Each item is offered in up to two origin options — <strong style="color:var(--gold)">Option 1 (Europe)</strong> and <strong style="color:#52A8C0">Option 2 (Far East)</strong> — giving HCT full flexibility to select by category, zone, or budget. Evaluate each item's <strong style="color:var(--gold)">unit price independently</strong> and select one option per item.</p>
+
+  <div class="cat-grid">
+    <div class="cat-card reveal" style="animation-delay:.05s">
+      <div class="icon">🎯</div>
+      <div class="cat-name">Focus Zones</div>
+      <div class="cat-desc">Acoustic pods, QYOS privacy booths, phone pods, collaborative booths</div>
+      <div class="cat-items">33 refs · dual-option</div>
+      <div class="cat-amount">895,770 AED</div>
+      <div class="bar" style="width:100%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.1s">
+      <div class="icon">🛋️</div>
+      <div class="cat-name">Soft Seating</div>
+      <div class="cat-desc">Lounge sofas, modular armchairs, ottomans, collaborative seating</div>
+      <div class="cat-items">115 refs · dual-option</div>
+      <div class="cat-amount">639,690 AED</div>
+      <div class="bar" style="width:71%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.15s">
+      <div class="icon">🖥️</div>
+      <div class="cat-name">Office Desks</div>
+      <div class="cat-desc">Executive desks, workstations, meeting tables, height-adjustable desks</div>
+      <div class="cat-items">78 refs · dual-option</div>
+      <div class="cat-amount">414,060 AED</div>
+      <div class="bar" style="width:46%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.2s">
+      <div class="icon">🌿</div>
+      <div class="cat-name">Nursery</div>
+      <div class="cat-desc">Children's furniture, Nordic tables, play sets, mushroom stools</div>
+      <div class="cat-items">28 refs · single-option</div>
+      <div class="cat-amount">199,130 AED</div>
+      <div class="bar" style="width:22%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.25s">
+      <div class="icon">🌳</div>
+      <div class="cat-name">Outdoor Landscaping</div>
+      <div class="cat-desc">Pergolas, gazebos, cantilever umbrellas, concrete benches, teak seating</div>
+      <div class="cat-items">13 refs · single-option</div>
+      <div class="cat-amount">192,300 AED</div>
+      <div class="bar" style="width:21%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.3s">
+      <div class="icon">☀️</div>
+      <div class="cat-name">Outdoor Soft Seating</div>
+      <div class="cat-desc">Pilar sofas, weather-resistant lounge chairs, outdoor armchairs</div>
+      <div class="cat-items">14 refs · single-option</div>
+      <div class="cat-amount">136,860 AED</div>
+      <div class="bar" style="width:15%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.35s">
+      <div class="icon">💺</div>
+      <div class="cat-name">Task Chairs</div>
+      <div class="cat-desc">Ergonomic task chairs, executive chairs, high-back mesh, ID Mesh</div>
+      <div class="cat-items">53 refs · dual-option</div>
+      <div class="cat-amount">120,710 AED</div>
+      <div class="bar" style="width:13%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.4s">
+      <div class="icon">☕</div>
+      <div class="cat-name">Lounge Coffee Tables</div>
+      <div class="cat-desc">Coffee tables, side tables, marble tops, bistro tables, pedestals</div>
+      <div class="cat-items">46 refs · dual-option</div>
+      <div class="cat-amount">106,130 AED</div>
+      <div class="bar" style="width:12%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.45s">
+      <div class="icon">🍽️</div>
+      <div class="cat-name">F & B</div>
+      <div class="cat-desc">Dining chairs, bistro sets, bar chairs, café and canteen furniture</div>
+      <div class="cat-items">47 refs · dual-option</div>
+      <div class="cat-amount">78,420 AED</div>
+      <div class="bar" style="width:9%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.5s">
+      <div class="icon">⚡</div>
+      <div class="cat-name">Agile Furniture</div>
+      <div class="cat-desc">Mobile grandstands (Grada), interactive caddies, agile classroom sets</div>
+      <div class="cat-items">18 refs · dual-option</div>
+      <div class="cat-amount">77,030 AED</div>
+      <div class="bar" style="width:9%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.55s">
+      <div class="icon">🌅</div>
+      <div class="cat-name">Outdoor Dining</div>
+      <div class="cat-desc">Outdoor dining tables, stackable chairs, high chairs, bar stools</div>
+      <div class="cat-items">35 refs · dual-option</div>
+      <div class="cat-amount">63,120 AED</div>
+      <div class="bar" style="width:7%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.6s">
+      <div class="icon">🔵</div>
+      <div class="cat-name">Stools</div>
+      <div class="cat-desc">Bar stools, lab stools, counter stools, NOOM high stools, WHASS stools</div>
+      <div class="cat-items">40 refs · dual-option</div>
+      <div class="cat-amount">58,510 AED</div>
+      <div class="bar" style="width:7%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.65s">
+      <div class="icon">🪑</div>
+      <div class="cat-name">Multi-Purpose Chairs</div>
+      <div class="cat-desc">Stackable, training, NOOM, URBAN BLOCK, polypropylene chairs</div>
+      <div class="cat-items">50 refs · dual-option</div>
+      <div class="cat-amount">56,320 AED</div>
+      <div class="bar" style="width:6%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.7s">
+      <div class="icon">📦</div>
+      <div class="cat-name">Storage Solutions</div>
+      <div class="cat-desc">Tall MFC cabinets, fire-resistant drawers, secured lockers, showcases</div>
+      <div class="cat-items">11 refs · single-option</div>
+      <div class="cat-amount">39,810 AED</div>
+      <div class="bar" style="width:4%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.75s">
+      <div class="icon">🗄️</div>
+      <div class="cat-name">Cabinets</div>
+      <div class="cat-desc">Postal lockers, steel filing cabinets, shelving racks, secured drawers</div>
+      <div class="cat-items">15 refs · dual-option</div>
+      <div class="cat-amount">37,850 AED</div>
+      <div class="bar" style="width:4%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.8s">
+      <div class="icon">📚</div>
+      <div class="cat-name">Student Desks</div>
+      <div class="cat-desc">Training tables, COLECTIVA, DYNAMIC, TALENT series, study booths</div>
+      <div class="cat-items">20 refs · dual-option</div>
+      <div class="cat-amount">36,930 AED</div>
+      <div class="bar" style="width:4%"></div>
+    </div>
+    <div class="cat-card reveal" style="animation-delay:.85s">
+      <div class="icon">✨</div>
+      <div class="cat-name">Accessories</div>
+      <div class="cat-desc">Plant pots, wall rail packages, whiteboard stands, acoustic screens</div>
+      <div class="cat-items">5 refs · single-option</div>
+      <div class="cat-amount">20,110 AED</div>
+      <div class="bar" style="width:2%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCING OPTIONS -->
+<section id="sourcing">
+  <p class="section-label reveal">Procurement Strategy</p>
+  <h2 class="section-title reveal">Dual-Origin <em>Sourcing</em><br>Model</h2>
+  <p class="section-body reveal">To maximise value without compromising design intent, Beyond Space offers a dual-source strategy across key categories — allowing HCT to allocate premium European products where visibility and experience demand it, and value-engineered Far East alternatives for high-volume functional zones.</p>
+
+  <div class="source-grid">
+    <div class="source-card eu reveal">
+      <div class="src-flag">🇪🇺</div>
+      <h3>Europe Origin</h3>
+      <div class="src-tag">Premium Grade</div>
+      <p>Designed and manufactured by European furniture brands with certified sustainable materials, rigorous quality standards, and extended warranty programs. Recommended for executive areas, boardrooms, focus zones, and high-visibility public spaces.</p>
+      <ul>
+        <li>Certified sustainable materials (PEFC, ISO 14001, Greenguard Gold)</li>
+        <li>Superior ergonomic engineering</li>
+        <li>Extended warranty — typically 5–10 years</li>
+        <li>Premium finishes: oak veneer, solid beech, powder-coated aluminium</li>
+        <li>Lead time: 8–16 weeks from order confirmation</li>
+      </ul>
+    </div>
+    <div class="source-card fe reveal">
+      <div class="src-flag">🌏</div>
+      <h3>Far East Origin</h3>
+      <div class="src-tag">Value Engineered</div>
+      <p>Cost-optimised alternatives manufactured to specification in Asia, offering significant unit cost savings while maintaining acceptable quality for high-volume functional zones such as training rooms, canteens, and student areas.</p>
+      <ul>
+        <li>Significant unit cost advantage (30–65% vs European equivalent)</li>
+        <li>MFC melamine, powder-coated steel, polypropylene construction</li>
+        <li>Ideal for: training rooms, canteens, general offices, storage areas</li>
+        <li>Standard warranty: 1–2 years</li>
+        <li>Lead time: 6–10 weeks from order confirmation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIAL SUMMARY -->
+<section id="financial">
+  <p class="section-label reveal">Financial Summary</p>
+  <h2 class="section-title reveal">Investment Breakdown<br>by <em>Category</em></h2>
+  <p class="section-body reveal">The figures below show the <strong style="color:var(--gold)">combined catalog listing of all options</strong> — both Option 1 (Europe) and Option 2 (Far East) — for items where dual sourcing is offered. These are <strong style="color:var(--gold)">not additive per item</strong>. When evaluating, compare the unit price of each option independently and apply only the selected option to your quantity schedule.</p>
+
+  <!-- FINANCIAL EVALUATION NOTICE -->
+  <div style="background:rgba(224,82,82,0.06);border:1px solid rgba(224,82,82,0.3);border-left:4px solid var(--red-alert);padding:24px 28px;margin-bottom:36px;" class="reveal">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red-alert);margin-bottom:10px;">🔴 Dual-Option Pricing — Evaluation Guidance</div>
+    <p style="font-size:13px;line-height:1.85;color:var(--white-dim);">
+      Many items in this proposal appear <strong style="color:var(--white)">twice in the BOQ</strong> — once as <strong style="color:var(--gold)">Option 1 (Europe)</strong> and once as <strong style="color:#52A8C0">Option 2 (Far East)</strong> under the same item reference number. The catalog totals shown below include both options for those items. <strong style="color:var(--red-alert)">Do not sum both options for the same item.</strong> Evaluate the unit price AED for each option and select one. The project total will be determined by: <em>Selected Unit Price × Confirmed Quantity</em> for each item.
+    </p>
+  </div>
+
+  <div class="charts-grid reveal">
+    <div class="chart-box">
+      <h4>Category Distribution</h4>
+      <div class="chart-container-donut" style="position:relative;">
+        <canvas id="donutChart"></canvas>
+        <div class="donut-center">
+          <div class="dc-num">17</div>
+          <div class="dc-lbl">Categories</div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <h4>Top 10 Categories by Value (AED)</h4>
+      <div class="chart-container-bar">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <table class="fin-table reveal">
+    <thead>
+      <tr>
+        <th style="width:30%">Category</th>
+        <th>Items</th>
+        <th>Catalog Value (AED)</th>
+        <th style="width:25%">Share of Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Focus Zones</td><td>33</td><td class="amount">895,770</td><td><div class="pct-bar"><div class="pct-fill" style="width:100%"></div></div></td></tr>
+      <tr><td>Soft Seating</td><td>115</td><td class="amount">639,690</td><td><div class="pct-bar"><div class="pct-fill" style="width:71%"></div></div></td></tr>
+      <tr><td>Office Desks</td><td>78</td><td class="amount">414,060</td><td><div class="pct-bar"><div class="pct-fill" style="width:46%"></div></div></td></tr>
+      <tr><td>Nursery</td><td>28</td><td class="amount">199,130</td><td><div class="pct-bar"><div class="pct-fill" style="width:22%"></div></div></td></tr>
+      <tr><td>Outdoor Landscaping</td><td>13</td><td class="amount">192,300</td><td><div class="pct-bar"><div class="pct-fill" style="width:21%"></div></div></td></tr>
+      <tr><td>Outdoor Soft Seating</td><td>14</td><td class="amount">136,860</td><td><div class="pct-bar"><div class="pct-fill" style="width:15%"></div></div></td></tr>
+      <tr><td>Task Chairs</td><td>53</td><td class="amount">120,710</td><td><div class="pct-bar"><div class="pct-fill" style="width:14%"></div></div></td></tr>
+      <tr><td>Lounge Coffee Tables</td><td>46</td><td class="amount">106,130</td><td><div class="pct-bar"><div class="pct-fill" style="width:12%"></div></div></td></tr>
+      <tr><td>F & B</td><td>47</td><td class="amount">78,420</td><td><div class="pct-bar"><div class="pct-fill" style="width:9%"></div></div></td></tr>
+      <tr><td>Agile</td><td>18</td><td class="amount">77,030</td><td><div class="pct-bar"><div class="pct-fill" style="width:9%"></div></div></td></tr>
+      <tr><td>Outdoor Dining & Chairs</td><td>35</td><td class="amount">63,120</td><td><div class="pct-bar"><div class="pct-fill" style="width:7%"></div></div></td></tr>
+      <tr><td>Stools</td><td>40</td><td class="amount">58,510</td><td><div class="pct-bar"><div class="pct-fill" style="width:7%"></div></div></td></tr>
+      <tr><td>Multi-Purpose Chairs</td><td>50</td><td class="amount">56,320</td><td><div class="pct-bar"><div class="pct-fill" style="width:6%"></div></div></td></tr>
+      <tr><td>Storage Solutions</td><td>11</td><td class="amount">39,810</td><td><div class="pct-bar"><div class="pct-fill" style="width:4%"></div></div></td></tr>
+      <tr><td>Cabinets</td><td>15</td><td class="amount">37,850</td><td><div class="pct-bar"><div class="pct-fill" style="width:4%"></div></div></td></tr>
+      <tr><td>Student Desks</td><td>20</td><td class="amount">36,930</td><td><div class="pct-bar"><div class="pct-fill" style="width:4%"></div></div></td></tr>
+      <tr><td>Accessories</td><td>5</td><td class="amount">20,110</td><td><div class="pct-bar"><div class="pct-fill" style="width:2%"></div></div></td></tr>
+      <tr class="fin-total">
+        <td><strong>TOTAL CATALOG (ALL OPTIONS LISTED)</strong></td>
+        <td><strong>558 entries<br><span style="font-size:10px;color:var(--gold-dim);">493 unique refs</span></strong></td>
+        <td class="amount">2,941,660</td>
+        <td style="font-size:11px;color:var(--gold-dim);">Includes Option 1 & 2 per item<br>Evaluate unit price — do not double-count</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert-banner reveal">
+    <div class="alert-icon">📌</div>
+    <div class="alert-text">
+      <div class="alert-title">How to Read This Pricing Table</div>
+      <p>The catalog total of <strong style="color:var(--gold)">AED 2,941,660</strong> reflects all 558 listed entries — including both Option 1 and Option 2 for items with dual sourcing. To arrive at your project value: select one option per item → apply confirmed campus quantities → sum by category. Unit prices are for evaluation comparison only and are subject to re-confirmation at order stage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMERCIAL TERMS -->
+<section id="commercial">
+  <p class="section-label reveal">Commercial & Legal Terms</p>
+  <h2 class="section-title reveal">Critical <em>Conditions</em><br>& Disclaimers</h2>
+  <p class="section-body reveal">The following commercial conditions are non-negotiable and form an integral part of this proposal. All parties must acknowledge these terms prior to order confirmation.</p>
+
+  <div class="shipping-box reveal">
+    <div class="sh-title">🚢 Active Shipping War Surcharge — Current Market Condition</div>
+    <div class="sh-amount">€4,000</div>
+    <div class="sh-sub">PER CONTAINER · CURRENT SURCHARGE · SUBJECT TO CHANGE</div>
+    <p style="margin-top:16px">Due to ongoing global shipping disruptions, Red Sea rerouting, and port congestion surcharges, an additional freight war surcharge of approximately <strong style="color:var(--red-alert)">€4,000 per container</strong> is currently being applied on all European shipments. This surcharge is applied on top of standard freight rates and will be calculated precisely at time of order confirmation based on confirmed container volumes and prevailing market rates. Beyond Space will provide a detailed freight cost breakdown before order sign-off.</p>
+  </div>
+
+  <div class="terms-grid">
+    <div class="term-card warn reveal">
+      <div class="t-icon">💰</div>
+      <h3>Price Validity & Contract Duration</h3>
+      <p>Unit prices quoted in this proposal are valid for <strong style="color:var(--gold)">a period of 30 days from the date of submission</strong>. Given the nature of a multi-year supply agreement, prices beyond the initial validity period are subject to adjustment reflecting documented changes in raw material costs, international freight rates, foreign exchange fluctuations, and supplier revisions. Any price adjustment will be supported by written evidence and mutually agreed in advance of each order release. Beyond Space is committed to maintaining competitive and transparent pricing throughout the contract duration.</p>
+      <span class="highlight">📅 30-day validity · Adjustments by mutual written agreement only</span>
+    </div>
+    <div class="term-card info reveal">
+      <div class="t-icon">🏭</div>
+      <h3>Manufacturing Lead Times</h3>
+      <p>Standard manufacturing lead times are as follows: <strong style="color:var(--gold)">Europe Origin:</strong> 8–16 weeks from order confirmation. <strong style="color:#52A8C0">Far East Origin:</strong> 6–10 weeks from order confirmation. These are standard lead times and are subject to revision in the event of unforeseen circumstances including factory shutdowns, port closures, force majeure events, material shortages, or customs delays.</p>
+      <span class="highlight">ℹ Standard timelines — unforeseen delays evaluated case by case</span>
+    </div>
+    <div class="term-card alert reveal">
+      <div class="t-icon">⚖️</div>
+      <h3>Force Majeure & Risk</h3>
+      <p>Beyond Space shall not be held liable for delays or price variations arising from events beyond its reasonable control, including: acts of war, port strikes, natural disasters, global pandemics, government trade restrictions, shipping route closures, or supplier insolvency. All such events will be communicated in writing immediately upon identification.</p>
+      <span class="highlight">🔴 Force majeure clauses apply to all delivery commitments</span>
+    </div>
+  </div>
+
+  <div class="terms-grid">
+    <div class="term-card info reveal">
+      <div class="t-icon">📋</div>
+      <h3>Payment Terms</h3>
+      <p>Standard payment structure: <strong style="color:var(--gold)">40%</strong> advance upon order confirmation. <strong style="color:var(--gold)">50%</strong> prior to shipment (against copy BL). <strong style="color:var(--gold)">10%</strong> upon installation completion and snag clearance. Payment terms are subject to negotiation for large individual category orders. A formal payment schedule will be provided at order stage.</p>
+    </div>
+    <div class="term-card warn reveal">
+      <div class="t-icon">🎨</div>
+      <h3>Finishes & Customisation</h3>
+      <p>All fabric, finish, and colour selections must be confirmed within 14 days of order placement. Delayed confirmation may result in extended lead times. Custom RAL colours, bespoke upholstery fabrics, or non-standard dimensions are subject to minimum order quantities and additional lead time as advised by the manufacturer.</p>
+    </div>
+    <div class="term-card info reveal">
+      <div class="t-icon">🔧</div>
+      <h3>Installation & Warranty</h3>
+      <p>Professional installation is included within the project scope. Beyond Space's installation teams are fully trained and certified for each product category. Warranty coverage: <strong style="color:var(--gold)">5 years structural</strong> on European products; <strong style="color:#52A8C0">1–2 years</strong> on Far East origin products. Warranty is voided by third-party modification.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <p class="section-label reveal">Project Execution</p>
+  <h2 class="section-title reveal">Delivery <em>Timeline</em><br>& Milestones</h2>
+  <p class="section-body reveal">The following phased delivery and installation timeline is proposed for the HCT system-wide rollout. Timelines are subject to final BOQ approval, order confirmation, and access clearance by HCT. Unforeseen manufacturing or shipping delays will be communicated immediately and new timelines agreed mutually.</p>
+
+  <div class="timeline reveal">
+    <div class="timeline-track">
+      <div class="tl-step active">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 01</div>
+        <div class="tl-title">BOQ Approval</div>
+        <div class="tl-time">Week 1–2</div>
+      </div>
+      <div class="tl-step active">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 02</div>
+        <div class="tl-title">Order Confirmation & Pricing Lock</div>
+        <div class="tl-time">Week 2–3</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 03</div>
+        <div class="tl-title">Advance Payment & Manufacture</div>
+        <div class="tl-time">Week 3–14</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 04</div>
+        <div class="tl-title">Shipping & Customs Clearance</div>
+        <div class="tl-time">Week 12–18</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 05</div>
+        <div class="tl-title">Phased Delivery & Installation</div>
+        <div class="tl-time">Week 18–26</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 06</div>
+        <div class="tl-title">Snag Resolution & Handover</div>
+        <div class="tl-time">Week 26–28</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gantt reveal" style="margin-top:48px;">
+    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">Indicative Gantt — Weeks from Order Confirmation</p>
+    <div class="gantt-row">
+      <div class="gantt-label">BOQ & Confirmation</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:var(--gold);width:8%">Wk 1–2</div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Finish Selections</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:var(--gold-dim);width:6%;margin-left:8%">Wk 2–3</div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Far East Manufacturing</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:#52A8C0;width:32%;margin-left:10%">6–10 weeks</div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Europe Manufacturing</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:#52C07A;width:42%;margin-left:10%">8–16 weeks</div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Shipping & Clearance</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:#C06052;width:20%;margin-left:44%">4–6 weeks</div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Delivery & Installation</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="background:var(--gold);width:30%;margin-left:64%">8–10 weeks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-banner reveal">
+    <div class="alert-icon">⏰</div>
+    <div class="alert-text">
+      <div class="alert-title">Unforeseen Circumstance Protocol</div>
+      <p>In the event of any unforeseen delay — including port disruptions, factory shutdowns, force majeure, or customs holds — Beyond Space will issue a formal written notification within 48 hours of becoming aware of the delay, together with a revised timeline and mitigation plan. A revised delivery schedule will be mutually agreed before any additional costs are incurred.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BEYOND SPACE -->
+<section id="why">
+  <p class="section-label reveal">Our Credentials</p>
+  <h2 class="section-title reveal">Why <em>Beyond Space</em></h2>
+  <p class="section-body reveal">With deep expertise in large-scale commercial furnishing projects across the UAE, Beyond Space brings unmatched procurement networks, certified installation capability, and a proven track record delivering projects for education, hospitality, and government clients.</p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="w-num">01</div>
+      <h3>Dual-Source Network</h3>
+      <p>Direct relationships with European and Far East manufacturers allow us to offer both premium-grade and cost-efficient solutions within a single RFP response — eliminating the need for multiple vendors.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">02</div>
+      <h3>UAE-Based Installation</h3>
+      <p>Our in-house installation teams are certified, experienced, and locally based — ensuring rapid deployment, minimal disruption to campus operations, and full accountability from product to completion.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">03</div>
+      <h3>Full Project Management</h3>
+      <p>A dedicated project manager is assigned from order confirmation through final handover — managing logistics, customs, coordination with campus facilities teams, and snag resolution.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">04</div>
+      <h3>Compliant Procurement</h3>
+      <p>All products are documented with complete technical specifications, material certifications, country of origin declarations, and installation manuals — fully compliant with UAE procurement and facilities management standards.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">05</div>
+      <h3>Flexible Phasing</h3>
+      <p>We understand that large campus projects require phased delivery aligned with construction handover schedules. Beyond Space can accommodate multi-phase delivery programs with no penalty to project pricing.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">06</div>
+      <h3>After-Sales Support</h3>
+      <p>Our dedicated after-sales team provides ongoing warranty management, spare parts sourcing, fabric replacement, and scheduled maintenance programs — ensuring HCT's furniture investment is protected long-term.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--navy-card);">
+  <p class="section-label reveal">Get In Touch</p>
+  <h2 class="section-title reveal">Ready to <em>proceed?</em><br>Let's confirm your order.</h2>
+  <p class="section-body reveal">To move forward with this proposal, please confirm your category selections and quantities, approve the Bill of Quantities, and designate your project manager for coordination. Beyond Space's team is available to schedule a project kick-off meeting at your earliest convenience.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;" class="reveal">
+    <div style="background:var(--navy);border:1px solid rgba(201,168,76,0.15);padding:36px;">
+      <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Quotation Reference</p>
+      <p style="font-size:20px;font-family:'Bebas Neue';letter-spacing:2px;">BS/RY/126/2026</p>
+      <p style="font-size:12px;color:var(--white-dim);margin-top:8px;">Date Issued: January 2026</p>
+    </div>
+    <div style="background:var(--navy);border:1px solid rgba(201,168,76,0.15);padding:36px;">
+      <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Scope</p>
+      <p style="font-size:20px;font-family:'Bebas Neue';letter-spacing:2px;">493 Items · 17 Categories</p>
+      <p style="font-size:12px;color:var(--white-dim);margin-top:8px;">Each item: Option 1 (Europe) or Option 2 (Far East)</p>
+    </div>
+    <div style="background:var(--navy);border:1px solid rgba(201,168,76,0.15);padding:36px;">
+      <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Next Step</p>
+      <p style="font-size:14px;color:var(--white);line-height:1.6;">Select option per item → Confirm quantities → Lock pricing → Order placed → Project begins</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h4>Beyond Space</h4>
+    <p>Commercial Furniture Supply & Installation<br>United Arab Emirates<br><br>Specialists in educational, hospitality,<br>and government furnishing projects.</p>
+  </div>
+  <div>
+    <h4>Project Details</h4>
+    <p>
+      Client: Higher Colleges of Technology<br>
+      Ref: BS/RY/126/2026<br>
+      Scope: System-Wide UAE Campuses<br>
+      Unique Items: 493 | Options Listed: 558<br>
+      Categories: 17
+    </p>
+  </div>
+  <div>
+    <h4>Important Notices</h4>
+    <p>
+      Pricing includes both Option 1 (Europe) and Option 2 (Far East) per item where applicable.<br><br>
+      Evaluate unit price AED per item independently — do not sum both options for the same item.<br><br>
+      Shipping surcharge: €4,000/container (current market rate).<br><br>
+      All prices subject to re-evaluation at order confirmation.<br><br>
+      This document is strictly confidential.
+    </p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Beyond Space LLC — All Rights Reserved — Strictly Confidential</p>
+  <div class="footer-logo">BEYOND SPACE</div>
+  <p>Ref: BS/RY/126/2026 · March 2026</p>
+</div>
+
+<div class="confidential">CONFIDENTIAL · BEYOND SPACE · BS/RY/126/2026</div>
+
+<script>
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => observer.observe(el));
+
+// ── DONUT CHART ──
+const donutCtx = document.getElementById('donutChart').getContext('2d');
+const donutChart = new Chart(donutCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Focus Zones','Soft Seating','Office Desks','Nursery','Outdoor Landscaping','Outdoor Soft Seating','Task Chairs','Coffee Tables','F & B','Agile','Other'],
+    datasets: [{
+      data: [895770, 639690, 414060, 199130, 192300, 136860, 120710, 106130, 78420, 77030, 354600],
+      backgroundColor: [
+        '#C9A84C','#A88A36','#8B6914','#D4B97A','#E8C96A',
+        '#6B5020','#C4A060','#B8923A','#A07828','#8A6418','#6B5020'
+      ],
+      borderColor: '#0A0E1A',
+      borderWidth: 3,
+      hoverBorderColor: '#C9A84C',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#161D2E',
+        borderColor: '#C9A84C', borderWidth: 1,
+        titleColor: '#C9A84C', bodyColor: '#B8B0A0',
+        callbacks: {
+          label: (ctx) => ` AED ${ctx.raw.toLocaleString()} (${(ctx.raw/3172750*100).toFixed(1)}%)`
+        }
+      }
+    },
+    animation: { animateRotate: true, duration: 1400, easing: 'easeInOutQuart' }
+  }
+});
+
+// ── BAR CHART ──
+const barCtx = document.getElementById('barChart').getContext('2d');
+const barChart = new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Focus Zones','Soft Seating','Office Desks','Nursery','Outdoor Landscape','Outdoor Soft Seat.','Task Chairs','Coffee Tables','F & B','Agile'],
+    datasets: [{
+      label: 'Catalog Value (AED)',
+      data: [895770, 639690, 414060, 199130, 192300, 136860, 120710, 106130, 78420, 77030],
+      backgroundColor: (ctx) => {
+        const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 420);
+        g.addColorStop(0, '#C9A84C');
+        g.addColorStop(1, 'rgba(201,168,76,0.2)');
+        return g;
+      },
+      borderColor: 'rgba(201,168,76,0.6)',
+      borderWidth: 1,
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#161D2E',
+        borderColor: '#C9A84C', borderWidth: 1,
+        titleColor: '#C9A84C', bodyColor: '#B8B0A0',
+        callbacks: {
+          label: (ctx) => ` AED ${ctx.raw.toLocaleString()}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: '#B8B0A0', font: { size: 10 },
+          callback: v => 'AED ' + (v/1000).toFixed(0) + 'K'
+        }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#B8B0A0', font: { size: 10 } }
+      }
+    },
+    animation: { duration: 1400, easing: 'easeInOutQuart' }
+  }
+});
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, prefix='', suffix='', duration=1800) {
+  let start = 0;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = prefix + Math.floor(eased * target).toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
